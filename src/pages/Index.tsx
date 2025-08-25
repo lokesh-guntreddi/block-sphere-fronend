@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BlochSphere } from '@/components/BlochSphere';
+import { BlochSphere3D } from '@/components/BlochSphere3D';
 import { CircuitInput } from '@/components/CircuitInput';
 import { QuantumMetrics } from '@/components/QuantumMetrics';
 import { InsightsPanel } from '@/components/InsightsPanel';
@@ -81,7 +81,7 @@ const Index = () => {
         <div className="lg:col-span-1 space-y-6">
           <div className="grid grid-cols-1 gap-4">
             {demoResult.blochSpheres.map((sphere) => (
-              <BlochSphere
+              <BlochSphere3D
                 key={sphere.qubit}
                 qubitId={sphere.qubit}
                 blochVector={sphere.blochVector}
