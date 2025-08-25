@@ -52,16 +52,29 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				sidebar: {
-					DEFAULT: 'hsl(var(--sidebar-background))',
-					foreground: 'hsl(var(--sidebar-foreground))',
-					primary: 'hsl(var(--sidebar-primary))',
-					'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
-					accent: 'hsl(var(--sidebar-accent))',
-					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
-					border: 'hsl(var(--sidebar-border))',
-					ring: 'hsl(var(--sidebar-ring))'
+				quantum: {
+					pure: 'hsl(var(--quantum-pure))',
+					mixed: 'hsl(var(--quantum-mixed))',
+					entangled: 'hsl(var(--quantum-entangled))'
 				}
+			},
+			backgroundImage: {
+				'gradient-quantum': 'var(--gradient-quantum)',
+				'gradient-pure': 'var(--gradient-pure)',
+				'gradient-mixed': 'var(--gradient-mixed)',
+				'gradient-space': 'var(--gradient-space)',
+				'gradient-glow': 'var(--gradient-glow)'
+			},
+			boxShadow: {
+				'quantum': 'var(--shadow-quantum)',
+				'glow': 'var(--shadow-glow)',
+				'card': 'var(--shadow-card)'
+			},
+			animation: {
+				'quantum-pulse': 'quantum-pulse 3s ease-in-out infinite',
+				'quantum-rotate': 'quantum-rotate 20s linear infinite',
+				'quantum-float': 'quantum-float 6s ease-in-out infinite',
+				'glow-pulse': 'glow-pulse 2s ease-in-out infinite'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
