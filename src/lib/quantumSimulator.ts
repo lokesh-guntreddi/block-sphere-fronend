@@ -1,3 +1,5 @@
+import { InsightsEngine } from './insightsEngine';
+
 // Mock quantum simulator for demonstration
 // In production, this would connect to a real quantum computing backend
 
@@ -31,6 +33,11 @@ export interface Insight {
 }
 
 export class QuantumSimulator {
+  private insightsEngine: InsightsEngine;
+  
+  constructor() {
+    this.insightsEngine = new InsightsEngine();
+  }
   private numQubits: number = 3;
 
   simulate(circuit: any): SimulationResult {
@@ -157,63 +164,18 @@ export class QuantumSimulator {
     entanglement: { [key: string]: number },
     metrics: any
   ): Insight[] {
-    const insights: Insight[] = [];
+    // Use the AI insights engine
+    const result: SimulationResult = {
+      blochSpheres: states,
+      entanglementGraph: entanglement,
+      timeline: [], // Will be filled by actual simulation
+      globalScore: metrics.globalScore,
+      entropy: metrics.entropy,
+      entanglement: metrics.entanglement,
+      coherence: metrics.coherence,
+      insights: []
+    };
     
-    // Analyze individual qubits
-    states.forEach((state) => {
-      if (state.purity > 0.95) {
-        insights.push({
-          type: 'success',
-          message: `Qubit ${state.qubit} is in a nearly pure state with ${(state.purity * 100).toFixed(0)}% purity.`
-        });
-      } else if (state.purity < 0.55) {
-        insights.push({
-          type: 'warning',
-          message: `Qubit ${state.qubit} is highly mixed, indicating significant decoherence.`
-        });
-      }
-      
-      // Analyze Bloch vector position
-      const [x, y, z] = state.blochVector;
-      if (Math.abs(z) > 0.9) {
-        insights.push({
-          type: 'info',
-          message: `Qubit ${state.qubit} is close to the ${z > 0 ? '|0⟩' : '|1⟩'} computational basis state.`
-        });
-      } else if (Math.abs(x) > 0.9) {
-        insights.push({
-          type: 'info',
-          message: `Qubit ${state.qubit} is in a superposition state along the X-axis (|+⟩ or |−⟩).`
-        });
-      }
-    });
-    
-    // Analyze entanglement
-    Object.entries(entanglement).forEach(([pair, strength]) => {
-      if (strength > 0.8) {
-        const [q1, q2] = pair.split('-');
-        insights.push({
-          type: 'success',
-          message: `Strong entanglement detected between qubits ${q1} and ${q2} (strength: ${(strength * 100).toFixed(0)}%).`
-        });
-      }
-    });
-    
-    // Overall system insights
-    if (metrics.globalScore > 80) {
-      insights.push({
-        type: 'tip',
-        message: 'Excellent quantum coherence! The system maintains high fidelity.'
-      });
-    }
-    
-    if (metrics.entropy > 70) {
-      insights.push({
-        type: 'warning',
-        message: 'High entropy detected. Consider error correction strategies.'
-      });
-    }
-    
-    return insights;
+    return this.insightsEngine.generateInsights(result);
   }
 }
