@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Loader2, Sparkles, Bot, User } from "lucide-react";
 
-export default function ExplainPanel({ apiBase = "http://localhost:5000" }) {
+export default function ExplainPanel({ apiBase = "https://block-sphere-backend-2.onrender.com" }) {
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState([
     { role: "bot", text: "👋 Hi, I’m your Quantum Tutor! Ask me anything about qubits, Bloch spheres, or superposition." }
@@ -104,7 +104,6 @@ export default function ExplainPanel({ apiBase = "http://localhost:5000" }) {
   style={{ color: 'black' }}
   className="flex-1 rounded-xl border px-3 py-2"
 />
-
         <button
           type="submit"
           disabled={loading}
