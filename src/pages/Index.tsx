@@ -7,9 +7,11 @@ import { EntanglementGraph } from '@/components/EntanglementGraph';
 import { TimelineControl } from '@/components/TimelineControl';
 import { ExportPanel } from '@/components/ExportPanel';
 import { QuantumSimulator, SimulationResult } from '@/lib/quantumSimulator';
-import { Atom, Sparkles } from 'lucide-react';
+import { Atom, Sparkles, GraduationCap } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
 
-const Index = () => {
+const Index2 = () => {
   const [simulationResult, setSimulationResult] = useState<SimulationResult | null>(null);
   const [currentLayer, setCurrentLayer] = useState(0);
   const simulator = new QuantumSimulator();
@@ -64,9 +66,15 @@ const Index = () => {
             BlochScope
           </h1>
         </div>
-        <p className="text-muted-foreground text-lg">
+        <p className="text-muted-foreground text-lg mb-4">
           See the invisible quantum world, one qubit at a time
         </p>
+        <Link to="/quantum-tutor">
+          <Button variant="outline" className="gap-2">
+            <GraduationCap className="w-4 h-4" />
+            Learn with Quantum Tutor
+          </Button>
+        </Link>
       </header>
 
       {/* Main Content Grid */}
@@ -121,4 +129,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default Index2;
